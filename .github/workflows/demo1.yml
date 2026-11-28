@@ -5,7 +5,16 @@ on:
     # types: [opened, synchronize]
     types:
       - opened
+    # branches:
+    #   - main
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      # - 'dev-*' -> matches any branch starting with 'dev-'
+      # - 'feat/**' -> matches any branch under the 'feat/' directory
+    paths-ignore: # If one file matches, the workflow will not trigger
+      - '.github/workflows/*'
 jobs:
   deploy:
     runs-on: ubuntu-latest
