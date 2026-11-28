@@ -5,14 +5,16 @@ on:
     # types: [opened, synchronize]
     types:
       - opened
-    # branches:
-    #   - main
+    branches:
+      - main
+      - 'dev-*' # -> matches any branch starting with 'dev-'
+      - 'feat/**' # -> matches any branch under the 'feat/' directory
   workflow_dispatch:
   push:
     branches:
       - main
-      # - 'dev-*' -> matches any branch starting with 'dev-'
-      # - 'feat/**' -> matches any branch under the 'feat/' directory
+      - 'dev-*' # -> matches any branch starting with 'dev-'
+      - 'feat/**' # -> matches any branch under the 'feat/' directory
     paths-ignore: # If one file matches, the workflow will not trigger
       - '.github/workflows/*'
 jobs:
